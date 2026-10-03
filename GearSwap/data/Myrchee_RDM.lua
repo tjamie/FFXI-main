@@ -227,7 +227,7 @@ function get_sets()
     })
 
     sets.me.idle.dt = set_combine(sets.me.idle.dtmeva, {
-        amm o ="Staunch Tathlum +1", --3
+        ammo = "Staunch Tathlum +1", --3
         head = "Nyame Helm", --7
         body = "Adamantite Armor", --20
         hands = "Nyame Gauntlets", --7
@@ -394,7 +394,7 @@ function get_sets()
         waist = "Fotia Belt",
         left_ear = "Mache Earring",
         right_ear = "Sherida Earring",
-        left_ring = "Ilabrat Ring",
+        left_ring = "Begrudging Ring", -- crit +5
         right_ring = "Lehko's Ring", -- crit +10
         back = RDMCape.Crit, -- crit +10
     }
