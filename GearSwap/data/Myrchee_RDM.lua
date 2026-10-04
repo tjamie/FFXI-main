@@ -60,7 +60,8 @@ hud_font = settings.hud_font
 	windower.send_command('bind ^PAGEUP gs c nuke enspelldown')  -- ctrl PgUP Cycle Enspell Down
 	windower.send_command('bind ^f10 gs c toggle mb')           -- F10 toggles Magic Burst Mode on / off.
 	windower.send_command('bind !f10 gs c toggle nukemode')		-- Alt-F10 to change Nuking Mode
-	windower.send_command('bind F10 gs c toggle matchsc')		-- CTRL-F10 to change Match SC Mode      	
+	windower.send_command('bind F10 gs c toggle matchsc')		-- CTRL-F10 to change Match SC Mode 
+    windower.send_command('bind !PAGEUP gs c toggle immunobreakmode')   -- alt PgUp toggle immunobreak
 	windower.send_command('bind !end gs c hud lite')            -- Alt-End to toggle light hud version       
 	windower.send_command('bind ^end gs c hud keybinds')        -- CTRL-End to toggle Keybinds  
 
@@ -78,6 +79,7 @@ keybinds_on['key_bind_element_cycle'] = '(CTRL-INS + DEL)'
 keybinds_on['key_bind_enspell_cycle'] = '(CTRL-HOME + PgUP)'
 keybinds_on['key_bind_lock_weapon'] = '(ALT-F9)'
 keybinds_on['key_bind_matchsc'] = '(F10)'
+keybinds_on['key_bind_immunobreakmode'] = '(ALT-PgUp)'
 
 -- Remember to unbind your keybinds on job change.
 function user_unload()
@@ -740,6 +742,11 @@ function get_sets()
         left_ring="Metamor. Ring +1",
         right_ring="Stikini Ring",
         back = RDMCape.MACC
+    }
+
+    -- Immunobreak toggle
+    sets.midcast.immunobreak = {
+        legs = Chironic.Legs.MACC
     }
 	
     -- Enhancing yourself 

@@ -132,6 +132,7 @@ useLightMode = M(false)
 hud_bottom = false
 useLightMode = M(false)
 matchsc = M(false)
+immunobreakMode = M(false)
 
 const_on = "\\cs(32, 255, 32)ON\\cr"
 const_off = "\\cs(255, 32, 32)OFF\\cr"
@@ -158,6 +159,7 @@ hub_options_std = [[ \cs(255, 115, 0)Options: \cr
 \cs(255, 255, 64)${key_bind_matchsc}\cs(200, 200, 200)Match SC Element:\cr ${player_match_sc}
 \cs(255, 255, 64)${key_bind_lock_weapon} \cs(200, 200, 200)Lock Weapon:\cr ${toggle_lock_weapon}
 \cs(255, 255, 64)${key_bind_movespeed_lock}\cs(200, 200, 200)Carm Cuisse:\cr ${toggle_movespeed_lock}
+\cs(255, 255, 64)${key_bind_immunobreakmode}\cs(200, 200, 200)Immunobreak:\cr ${toggle_immunobreakmode}
 ]]
 
 hub_job_std = [[ \cs(255, 115, 0)${player_job}: \cr             
@@ -207,6 +209,7 @@ keybinds_off['key_bind_lock_weapon'] = '       '
 keybinds_off['key_bind_movespeed_lock'] = '        '
 keybinds_off['key_bind_matchsc'] = '        '
 keybinds_off['key_bind_enspell_cycle'] = '       '
+keybinds_off['key_bind_immunobreakmode'] = '        '
 
 function validateTextInformation()
 
@@ -218,6 +221,7 @@ function validateTextInformation()
     main_text_hub.player_current_casting = nukeModes.current
     main_text_hub.toggle_element_cycle = elements.current
     main_text_hub.toggle_enspell_cycle = enspellElements.current
+    main_text_hub.toggle_immunobreakmode = immunobreakMode.current
     main_text_hub.player_job = player.job
 
     if last_skillchain ~= nil then
@@ -240,6 +244,11 @@ function validateTextInformation()
         main_text_hub.toggle_lock_weapon = const_off
     else
         main_text_hub.toggle_lock_weapon = const_on
+    end
+    if immunobreakMode.value then
+        main_text_hub.toggle_immunobreakmode = const_on
+    else
+        main_text_hub.toggle_immunobreakmode = const_off
     end
 
     if runspeed.value then
@@ -617,8 +626,10 @@ function midcast(spell)
         equip(sets.midcast.Enfeebling[enfeebMap])
         if Buff['Saboteur'] then
             equip({hands=EMPY.Hands})
-        -- maybe add something here for stymie?
-        end 
+        end
+        if immunobreakMode.value then
+            equip(sets.midcast.immunobreak)
+        end
 
     -- Nuking
     elseif spell.type == 'BlackMagic' then
@@ -795,6 +806,13 @@ function self_command(command)
                     validateTextInformation()
                 else
                     windower.add_to_chat(8,"----- Matching SC Mode is now: "..tostring(matchsc.current)) 
+                end
+            elseif commandArgs[2] == 'immunobreakmode' then
+                immunobreakMode:toggle()
+                if use_UI == true then                    
+                    validateTextInformation()
+                else
+                    windower.add_to_chat(8,"----- Immunobreak Mode is now: "..tostring(immunobreakMode.current)) 
                 end
             end
         end
