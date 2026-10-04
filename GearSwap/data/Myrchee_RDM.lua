@@ -125,7 +125,7 @@ function get_sets()
     AF.Body		=	"Atrophy Tabard +4"
     AF.Hands	=	"Atro. Gloves +4"
     AF.Legs		=	"Atrophy Tights +4"
-    AF.Feet		=	"Atrophy Boots +3"
+    AF.Feet		=	"Atro. Boots +4"
 
     --Vitiation
     RELIC.Head		=	"Viti. Chapeau +4"
@@ -627,60 +627,62 @@ function get_sets()
 	sets.midcast.Enfeebling = {} -- leave Empty
 	--Type A-pure macc no potency mod
     sets.midcast.Enfeebling.macc = {
-        main={ name="Crocea Mors", augments={'Path: C',}},
-        sub="Ammurapi Shield",
-        range="Ullr",
-        head=RELIC.Head,
-        body=AF.Body,
-        hands=EMPY.Hands,
-        legs=EMPY.Legs,
-        feet=RELIC.Feet,
-        neck={ name="Dls. Torque +2", augments={'Path: A',}},
-        waist="Obstin. Sash",
-        left_ear="Malignance Earring",
-        right_ear="Snotra Earring",
-        left_ring="Kishar Ring",
-        right_ring="Stikini Ring",
-        back		=	RDMCape.MACC
+        main = { name="Crocea Mors", augments={'Path: C',}},
+        sub = "Ammurapi Shield",
+        range = "Ullr",
+        head = RELIC.Head,
+        body = AF.Body, -- +15 from set bonus
+        hands = EMPY.Hands,
+        legs = AF.Legs, -- +15 from set bonus
+        feet = AF.Feet, -- +66 at +4 for some reason, +15 from set bonus
+        neck = { name="Dls. Torque +2", augments={'Path: A',}},
+        waist = "Obstin. Sash",
+        left_ear = "Regal Earring", -- +15 from set bonus
+        right_ear = "Snotra Earring",
+        left_ring = "Kishar Ring", -- maybe replaceable if we're ok with duration loss
+        right_ring = "Metamor. Ring +1",
+        back = "Null Shawl"
     }
 	sets.midcast["Stun"] = set_combine(sets.midcast.Enfeebling.macc, {
 
 	})
 	--Type B-potency from: Mnd & "Enfeeb Potency" gear
     sets.midcast.Enfeebling.mndpot = {
-        main={ name="Crocea Mors", augments={'Path: C',}},
-        sub="Ammurapi Shield",
-        range="Ullr",
-        head=RELIC.Head,
-        body=AF.Body,
-        hands=EMPY.Hands,
-        legs=EMPY.Legs,
-        feet=RELIC.Feet,
-        neck={ name="Dls. Torque +2", augments={'Path: A',}},
-        waist="Obstin. Sash",
-        left_ear="Malignance Earring",
-        right_ear="Snotra Earring",
-        left_ring="Kishar Ring",
-        right_ring="Stikini Ring",
-        back		=	RDMCape.MACC
+        main = { name="Crocea Mors", augments={'Path: C',}},
+        sub = "Ammurapi Shield",
+        ammo = "Regal Gem",
+        head = RELIC.Head,
+        body = EMPY.Body,
+        hands = EMPY.Hands,
+        legs = EMPY.Legs,
+        feet = RELIC.Feet,
+        neck = { name="Dls. Torque +2", augments={'Path: A',}},
+        waist = "Obstin. Sash",
+        left_ear = "Malignance Earring", -- replace with alabaster when augmented
+        right_ear = "Snotra Earring",
+        -- left_ring="Kishar Ring",
+        left_ring = "Metamor. Ring +1",
+        right_ring = "Stikini Ring",
+        back = RDMCape.MACC
     }
 	-- Type C-potency from: Int & "Enfeeb Potency" gear
     sets.midcast.Enfeebling.intpot = {
-        main={ name="Crocea Mors", augments={'Path: C',}},
-        sub="Ammurapi Shield",
-        range="Ullr",
-        head=RELIC.Head,
-        body=AF.Body,
-        hands=EMPY.Hands,
-        legs=EMPY.Legs,
-        feet=RELIC.Feet,
-        neck={ name="Dls. Torque +2", augments={'Path: A',}},
-        waist="Obstin. Sash",
-        left_ear="Malignance Earring",
-        right_ear="Snotra Earring",
-        left_ring="Kishar Ring",
-        right_ring="Stikini Ring",
-        back		=	RDMCape.MACC
+        main = { name="Crocea Mors", augments={'Path: C',}},
+        sub = "Ammurapi Shield",
+        ammo = "Regal Gem",
+        head = RELIC.Head,
+        body = EMPY.Body,
+        hands = EMPY.Hands,
+        legs = EMPY.Legs,
+        feet = RELIC.Feet,
+        neck = { name="Dls. Torque +2", augments={'Path: A',}},
+        waist = "Obstin. Sash",
+        left_ear = "Malignance Earring", -- replace with alabaster when augmented
+        right_ear = "Snotra Earring",
+        -- left_ring="Kishar Ring",
+        left_ring = "Metamor. Ring +1",
+        right_ring = "Stikini Ring",
+        back = RDMCape.INT
     }
 	--Type D-potency from: Enfeeb Skill & "Enfeeb Potency" gear
     sets.midcast.Enfeebling.skillpot = {
@@ -702,21 +704,22 @@ function get_sets()
     }
 	-- Tpe E-potency from: Enfeeb skill, Mnd, & "Enfeeb Potency" gear
     sets.midcast.Enfeebling.skillmndpot = {
-        main={ name="Crocea Mors", augments={'Path: C',}},
-        sub="Ammurapi Shield",
-        range="Ullr",
-        head=RELIC.Head,
-        body=AF.Body,
-        hands=EMPY.Hands,
-        legs=EMPY.Legs,
-        feet=RELIC.Feet,
-        neck={ name="Dls. Torque +2", augments={'Path: A',}},
-        waist="Obstin. Sash",
-        left_ear="Malignance Earring",
-        right_ear="Snotra Earring",
-        left_ring="Kishar Ring",
-        right_ring="Stikini Ring",
-        back		=	RDMCape.MACC
+        main = { name="Crocea Mors", augments={'Path: C',}},
+        sub = "Ammurapi Shield",
+        ammo = "Regal Gem",
+        head = RELIC.Head,
+        body = EMPY.Body,
+        hands = EMPY.Hands,
+        legs = EMPY.Legs,
+        feet = RELIC.Feet,
+        neck = { name="Dls. Torque +2", augments={'Path: A',}},
+        waist = "Obstin. Sash",
+        left_ear = "Malignance Earring", -- replace with alabaster when augmented
+        right_ear = "Snotra Earring",
+        -- left_ring="Kishar Ring",
+        left_ring = "Metamor. Ring +1",
+        right_ring = "Stikini Ring",
+        back = RDMCape.MACC
     }
 	-- Type F-potency from "Enfeebling potency" gear only
     sets.midcast.Enfeebling.potency = {
@@ -736,7 +739,7 @@ function get_sets()
         right_ear="Snotra Earring",
         left_ring="Metamor. Ring +1",
         right_ring="Stikini Ring",
-        back		=	RDMCape.MACC
+        back = RDMCape.MACC
     }
 	
     -- Enhancing yourself 

@@ -74,7 +74,7 @@ enfeeb_maps = {
     ['Slow']='mndpot', ['Slow II']='mndpot', 
     ['Addle']='mndpot', ['Addle II']='mndpot',
     ['Sleep']='macc', ['Sleep II']='macc', ['Sleepga']='macc', ['Sleepga II']='macc', 
-    -- ['Sleep']='macc', ['Sleep II']='potency', ['Sleepga']='macc', ['Sleepga II']='macc', 
+    -- ['Sleep']='macc', ['Sleep II']='potency', ['Sleepga']='macc', ['Sleepga II']='macc',
     ['Silence']='macc', 
     ['Inundation']='macc', 
     ['Dispel']='macc',
@@ -82,7 +82,7 @@ enfeeb_maps = {
     ['Break']='macc', 
     ['Bind']='macc', 
     ['Blind']='intpot', ['Blind II']='intpot', 
-    ['Gravity']='potency', ['Gravity II']='potency',
+    ['Gravity']='intpot', ['Gravity II']='intpot',
     -- We leave Fazzle and FrazzleII as pure macc to help land it in cases its a high resist. 
     -- This lets us follow up with a high potency Frazzle3 
     ['Frazzle']='macc', ['Frazzle II']='macc', ['Frazzle III']='skillmndpot', 
