@@ -26,8 +26,11 @@ nukeModes = M('normal', 'acc')
 -- cast and we revert to idle or engaged sets, we'll be checking the following for weapon selection. 
 -- Defaults are the first in each list
 
-mainWeapon = M('Crocea Mors', 'Excalibur', 'Naegling', 'Maxentius', 'Tauret') --1 dmg Qutrub knife
-subWeapon = M('Daybreak', "Sakpata's Sword", 'Thibron', 'Genmei Shield', 'Ammurapi Shield', 'Pukulatmuj +1', 'Ternion Dagger +1') --1 dmg ceremonial dagger
+mainWeapon = M('Crocea Mors', 'Excalibur', 'Naegling', 'Maxentius', 'Tauret')
+subWeapon = M('Daybreak', "Sakpata's Sword", 'Thibron', 'Genmei Shield', 'Ammurapi Shield', 'Pukulatmuj +1', 'Ternion Dagger +1')
+-- temporary 1 dmg weapons below, toggle comments as needed
+-- mainWeapon = M('Crocea Mors', 'Excalibur', 'Naegling', 'Maxentius', 'Tauret', 'Qutrub Knife')
+-- subWeapon = M('Daybreak', "Sakpata's Sword", 'Thibron', 'Genmei Shield', 'Ammurapi Shield', 'Pukulatmuj +1', 'Ternion Dagger +1', 'Ceremonial Dagger')
 ------------------------------------------------------------------------------------------------------
 
 ----------------------------------------------------------
@@ -574,7 +577,7 @@ function get_sets()
         waist       =   "Acuity Belt +1",
         left_ear	=	"Regal Earring",
         right_ear	=	"Malignance Earring",
-        left_ring   =   "Acumen Ring",
+        left_ring   =   "Freke Ring",
         right_ring	=	"Metamor. Ring +1",
         back		=	RDMCape.INT,
     }
@@ -603,7 +606,7 @@ function get_sets()
         waist       =   "Acuity Belt +1",
         left_ear	=	"Regal Earring",
         right_ear	=	"Malignance Earring",
-        left_ring   =   "Acumen Ring",
+        left_ring   =   "Freke Ring",
         right_ring	=	"Metamor. Ring +1",
         back		=	RDMCape.MACC,
         -- main		=	"Maxentius",
