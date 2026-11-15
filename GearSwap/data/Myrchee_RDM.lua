@@ -430,10 +430,10 @@ function get_sets()
         legs=EMPY.Legs,
         feet=EMPY.Feet,
         neck="Sibyl Scarf",
-        waist="Acuity Belt +1",
+        waist="Orpheus's Sash",
         left_ear="Regal Earring",
         right_ear="Moonshade Earring",
-        left_ring="Metamor. Ring +1",
+        left_ring="Freke Ring",
         right_ring="Epaminondas's Ring",
         back		=	RDMCape.MACC,
     }
