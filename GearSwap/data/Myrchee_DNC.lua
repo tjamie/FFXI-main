@@ -25,7 +25,7 @@ meleeModes = M('normal', 'dw', 'hybrid', 'crit', 'th', 'dynamis')
 -- cast and we revert to idle or engaged sets, we'll be checking the following for weapon selection. 
 -- Defaults are the first in each list
 
-mainWeapon = M('Aeneas', 'Tauret', "Gleti's Knife")
+mainWeapon = M('Aeneas', 'Mpu Gandring', 'Tauret', "Gleti's Knife")
 subWeapon = M("Gleti's Knife", "Fusetto +2")
 ------------------------------------------------------------------------------------------------------
 
