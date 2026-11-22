@@ -565,8 +565,7 @@ function get_sets()
     sets.midcast.nuking.normal = {
         main		=	"Bunzi's Rod",
         sub		    =	"Ammurapi Shield",
-        -- ammo		=	"Pemphredo Tathlum",
-        ammo        =   "Dosis Tathlum",
+        ammo        =   "Ghastly Tathlum +1",
         head        =   EMPY.Head,
         body        =   EMPY.Body,
         hands       =   EMPY.Hands,
@@ -585,7 +584,7 @@ function get_sets()
     -- Pieces to swap from freen nuke to Magic Burst
     -- TODO Was working here -- 01/29/2026
     sets.midcast.MB.normal = set_combine(sets.midcast.nuking.normal, {
-        ammo        =   "Sroda Tathlum",
+        -- ammo        =   "Sroda Tathlum",
         -- left_ring	=	"Mujin Band",    
         head		=	"Ea Hat",
         hands       =   "Bunzi's Gloves",

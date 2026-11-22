@@ -143,10 +143,10 @@ function get_sets()
 
     --Empyrean
     EMPY.Head		=	"Arbatel Bonnet +2"
-    EMPY.Body		=	"Arbatel Gown +2"
+    EMPY.Body		=	"Arbatel Gown +3"
     EMPY.Hands		=	"Arbatel Bracers +2"
     EMPY.Legs		=	"Arbatel Pants +2"
-    EMPY.Feet		=	"Arbatel Loafers +2"
+    EMPY.Feet		=	"Arbatel Loafers +3"
     EMPY.Earring    =   "Arbatel Earring +1"
 
     -- Capes:
@@ -477,6 +477,9 @@ function get_sets()
 
     -- Make sure you have a non weather obi in this set. Helix get bonus naturally no need Obi.	
     sets.midcast.Helix = {
+        hands = "Agwu's Gages",
+        neck = "Argute Stole +1",
+        right_ear = EMPY.Earring,
 	    -- waist		=	"Refoccilation Stone",
     }	
 
@@ -488,8 +491,7 @@ function get_sets()
     sets.midcast.nuking.normal = {
         main		=	"Bunzi's Rod",
         sub		    =	"Ammurapi Shield",
-        -- ammo		=	"Pemphredo Tathlum",
-        ammo        =   "Dosis Tathlum",
+        ammo        =   "Ghastly Tathlum +1",
         head        =   RELIC.Head,
         body        =   EMPY.Body,
         hands       =   EMPY.Hands,
@@ -501,17 +503,17 @@ function get_sets()
         left_ear	=	"Malignance Earring",
         right_ear	=	"Regal Earring",
         left_ring	=	"Metamor. Ring +1",
-        right_ring  =   "Acumen Ring",
+        right_ring  =   "Freke Ring",
         back		=	SCHCape.INT,
     }
     -- used with toggle, default: F10
     -- Pieces to swap from freen nuke to Magic Burst
     -- TODO Was working here -- 01/29/2026
     sets.midcast.MB.normal = set_combine(sets.midcast.nuking.normal, {
-        ammo        =   "Sroda Tathlum",
         -- left_ring	=	"Mujin Band",    
         -- head		=	"Agwu's Cap",
         body        =   "Agwu's Robe",
+        hands       =   "Agwu's Gages",
         neck        =   "Argute Stole +1"
     })
 	
@@ -519,7 +521,7 @@ function get_sets()
         main		=	"Maxentius",
         sub		    =	"Ammurapi Shield",
         -- ammo		=	"Pemphredo Tathlum",
-        ammo        =   "Dosis Tathlum",
+        ammo        =   "Ghastly Tathlum +1",
         head        =   RELIC.Head,
         body        =   EMPY.Body,
         hands       =   EMPY.Hands,
@@ -530,7 +532,7 @@ function get_sets()
         waist       =   "Acuity Belt +1",
         left_ear	=	"Malignance Earring",
         right_ear	=	"Regal Earring",
-        right_ring  =  "Acumen Ring",
+        right_ring  =   "Freke Ring",
         left_ring	=	"Metamor. Ring +1",
         back		=	SCHCape.INT,
     }
@@ -606,7 +608,7 @@ function get_sets()
         main = "Maxentius",
         sub = "Ammurapi Shield",
         head = AF.Head,
-        body =AF.Body,
+        body = AF.Body,
         hands = EMPY.Hands,
         legs = EMPY.Legs,
         feet = AF.Feet,
@@ -623,7 +625,7 @@ function get_sets()
         main = "Maxentius",
         sub = "Ammurapi Shield",
         head = AF.Head,
-        body =AF.Body,
+        body = AF.Body,
         hands = EMPY.Hands,
         legs = EMPY.Legs,
         feet = AF.Feet,
@@ -640,7 +642,7 @@ function get_sets()
         main = "Maxentius",
         sub = "Ammurapi Shield",
         head = AF.Head,
-        body =AF.Body,
+        body = AF.Body,
         hands = EMPY.Hands,
         legs = EMPY.Legs,
         feet = AF.Feet,

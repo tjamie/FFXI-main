@@ -702,16 +702,15 @@ function midcast(spell)
         equip(sets.midcast.Obi)
     end
 
-    -- Prevent Obi by swapping helix stuff last
-    -- Dark based Helix gets "pixie hairpin +1"
+    -- Helix overrides
+    if spellMap == 'Helix' then
+        equip(sets.midcast.Helix)
+    end
     if spellMap == 'DarkHelix'then
         equip(sets.midcast.DarkHelix)
     end
     if spellMap == 'LightHelix'then
         equip(sets.midcast.LightHelix)
-    end
-    if spellMap == 'Helix' then
-        equip(sets.midcast.Helix)
     end
 end
 
