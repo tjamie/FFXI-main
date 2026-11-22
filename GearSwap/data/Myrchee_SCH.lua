@@ -476,12 +476,31 @@ function get_sets()
     }
 
     -- Make sure you have a non weather obi in this set. Helix get bonus naturally no need Obi.	
-    sets.midcast.Helix = {
+    sets.midcast.Helix = { --anemo2 5186
+        main		=	"Bunzi's Rod",
+        sub		    =	"Culminus",
+        ammo        =   "Ghastly Tathlum +1",
+        head        =   EMPY.Head,
+        body        =   EMPY.Body,
+        hands       =   EMPY.Hands,
+        legs        =   EMPY.Legs,
+        feet        =   EMPY.Feet,
+        neck		=	"Argute Stole +1",
+        waist       =   "Acuity Belt +1",
+        left_ear	=	"Malignance Earring",
+        right_ear	=	EMPY.Earring,
+        left_ring	=	"Metamor. Ring +1",
+        right_ring  =   "Freke Ring",
+        back		=	SCHCape.INT,
+    }
+
+    sets.midcast.HelixBurst = set_combine(sets.midcast.Helix, {
         hands = "Agwu's Gages",
         neck = "Argute Stole +1",
         right_ear = EMPY.Earring,
+        left_ring = "Mujin Band",
 	    -- waist		=	"Refoccilation Stone",
-    }	
+    })
 
     -- Whatever you want to equip mid-cast as a catch all for all spells, and we'll overwrite later for individual spells
     sets.midcast.casting = {

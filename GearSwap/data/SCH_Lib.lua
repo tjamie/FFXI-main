@@ -704,7 +704,11 @@ function midcast(spell)
 
     -- Helix overrides
     if spellMap == 'Helix' then
-        equip(sets.midcast.Helix)
+        if mBurst.value == true then
+            equip(sets.midcast.HelixBurst)
+        else
+            equip(sets.midcast.Helix)
+        end
     end
     if spellMap == 'DarkHelix'then
         equip(sets.midcast.DarkHelix)
