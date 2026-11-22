@@ -110,7 +110,7 @@ include('SCH_Lib.lua')
 
 -- Optional. Swap to your sch macro sheet / book
 set_macros(1,7) -- Sheet, Book
-StartLockStyle=25
+StartLockStyle=47
 send_command('input /lockstyleset '..StartLockStyle)
 
 refreshType = idleModes[1] -- leave this as is     
@@ -187,19 +187,19 @@ function get_sets()
     -- Leave weapons out of the idles and melee sets. You can/should add weapons to the casting sets though
     -- Your idle set
     sets.me.idle.refresh = {
-        ammo="Staunch Tathlum +1",
-        head="Nyame Helm",
-        body=EMPY.Body,                   --3 at +2, 4 at +3
-        hands="Nyame Gauntlets",
-        legs="Assid. pants +1",         --1
-        feet="Nyame Sollerets",
-        neck="Elite Royal Collar",
-        waist="Null Belt",
+        ammo="Homiliary",                       --          refresh +1
+        head="Nyame Helm",                      --dt-7
+        body=EMPY.Body,                         --dt-13     refresh +4
+        hands="Nyame Gauntlets",                --dt-7
+        legs="Assid. pants +1",                 --          refresh +1
+        feet="Nyame Sollerets",                 --dt-7
+        neck="Elite Royal Collar",              --dt-5                  regen+3
+        waist="Null Belt",                      --                      regen+3
         left_ear="Thureous Earring",
-        right_ear="Alabaster Earring",
-        left_ring="Murky Ring",
-        right_ring="Defending Ring",
-        back=SCHCape.INT
+        right_ear="Alabaster Earring",          --dt-5
+        left_ring="Murky Ring",                 --dt-10
+        right_ring="Gelatinous Ring +1",        --pdt-7
+        back=SCHCape.INT                        --pdt-10
     }
 
     -- Your idle DT set
