@@ -13,7 +13,7 @@ settings = require('settings.lua')
 -- to define sets for idle if you add more modes, name them: sets.me.idle.mymode and add 'mymode' in the group.
 -- Same idea for nuke modes. 
 idleModes = M('refresh', 'dt')
-meleeModes = M('normal', 'accuracy', 'hybrid', 'dt')
+meleeModes = M('normal', 'refresh', 'accuracy', 'hybrid', 'dt')
 regenModes = M('hybrid', 'duration', 'potency')
 nukeModes = M('normal', 'acc')
 
@@ -27,8 +27,8 @@ nukeModes = M('normal', 'acc')
 -- cast and we revert to idle or engaged sets, we'll be checking the following for weapon selection. 
 -- Defaults are the first in each list
 
-mainWeapon = M("Mpaca's Staff", "Musa", "Maxentius")
-subWeapon = M("Enki Strap", "Ternion Dagger +1", "Genmei Shield")
+mainWeapon = M("Mpaca's Staff", "Maxentius", "Bunzi's Rod")
+subWeapon = M("Enki Strap", "Daybreak", "Ternion Dagger +1", "Genmei Shield")
 ------------------------------------------------------------------------------------------------------
 
 ----------------------------------------------------------
@@ -243,7 +243,8 @@ function get_sets()
 	-- Dual Wield sets
 	------------------------------------------------------------------------------------------------------
     sets.me.melee.normaldw = {
-        head="Nyame Helm",
+        ammo="Homiliary",
+        head="Blistering Sallet +1",
         body="Nyame Mail",
         hands="Nyame Gauntlets",
         legs="Nyame Flanchard",
@@ -256,6 +257,9 @@ function get_sets()
         right_ring="Lehko's Ring",
         back="Null Shawl",
     }
+    sets.me.melee.refreshdw = set_combine(sets.me.idle.refresh, {
+
+    })
     sets.me.melee.hybriddw = set_combine(sets.me.melee.normaldw, {
         left_ring="Murky Ring"
     })
@@ -276,6 +280,9 @@ function get_sets()
  	------------------------------------------------------------------------------------------------------   
     sets.me.melee.normalsw = set_combine(sets.me.melee.normaldw,{   
         right_ear="Brutal Earring",
+    })
+    sets.me.melee.refreshsw = set_combine(sets.me.melee.refreshdw, {
+        
     })
     sets.me.melee.accsw = set_combine(sets.me.melee.accuracydw,{
 
@@ -327,6 +334,25 @@ function get_sets()
         left_ring="Metamor. Ring +1",
         right_ring="Lehko's Ring",
         -- back=SMNCape.MND
+	}
+
+    sets.me["Shining Strike"] = {
+        ammo="Sroda Tathlum",
+        -- head=RELIC.Head,
+        head="Nyame Helm",
+        body="Nyame Mail",
+        hands="Jhakri Cuffs +2",
+        -- legs=EMPY.Legs,
+        -- feet=EMPY.Feet,
+        legs="Nyame Flanchard",
+        feet="Nyame Sollerets",
+        neck="Baetyl Pendant",
+        waist="Orpheus's Sash",
+        left_ear="Regal Earring",
+        right_ear="Moonshade Earring",
+        left_ring="Epaminondas's Ring",
+        right_ring="Weather. Ring",
+        back=SCHCape.INT,
 	}
 
     sets.me["Spirit Taker"] = sets.me["Black Halo"]
