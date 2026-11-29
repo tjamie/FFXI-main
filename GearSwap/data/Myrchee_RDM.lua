@@ -26,7 +26,7 @@ nukeModes = M('normal', 'acc')
 -- cast and we revert to idle or engaged sets, we'll be checking the following for weapon selection. 
 -- Defaults are the first in each list
 
-mainWeapon = M('Crocea Mors', 'Excalibur', 'Naegling', 'Maxentius', 'Tauret')
+mainWeapon = M('Crocea Mors', 'Excalibur', 'Naegling', 'Maxentius', 'Tauret', 'Mpu Gandring')
 subWeapon = M('Daybreak', "Sakpata's Sword", 'Thibron', 'Genmei Shield', 'Ammurapi Shield', 'Pukulatmuj +1', 'Ternion Dagger +1')
 -- temporary 1 dmg weapons below, toggle comments as needed
 -- mainWeapon = M('Crocea Mors', 'Excalibur', 'Naegling', 'Maxentius', 'Tauret', 'Qutrub Knife')
@@ -352,6 +352,7 @@ function get_sets()
 	------------------------------------------------------------------------------------------------------
     -- Weapon Skills sets just add them by name.
 	------------------------------------------------------------------------------------------------------
+    -- Sword
     sets.me["Savage Blade"] = {
         ammo="Coiste Bodhar",
         head=RELIC.Head,
@@ -367,27 +368,12 @@ function get_sets()
         right_ring="Epaminondas's Ring",
         back = RDMCape.STR,
 	}
-    sets.me["Black Halo"] = set_combine(sets.me["Savage Blade"], {
-        -- right_ring = "Metamor. Ring +1"
-    })
     sets.me["Circle Blade"] = set_combine(sets.me["Savage Blade"], {
 
     })
-    sets.me["Requiescat"] = {
-        -- ammo        =   "Ginsen",
-        -- --head        =   Taeon.Head.TP,
-        -- body        =   "Ayanmo Corazza +2",
-        -- hands       =   "Jhakri Cuffs +2",
-        -- legs        =   RELIC.Legs,
-        -- --feet        =   Carm.Feet.B,
-        -- neck        =   "Fotia Gorget",
-        -- waist       =   "Fotia Belt",
-        -- left_ear    =   "Mache Earring +1",
-        -- right_ear   =   "Sherida Earring",
-        -- left_ring   =   "Begrudging Ring",
-        -- right_ring  =   "Rufescent Ring",
-        -- back        =   RDMCape.TP,
-    }
+    sets.me["Requiescat"] = set_combine(sets.me["Savage Blade"], {
+
+    })
     sets.me["Chant du Cygne"] = {
         head = "Blistering Sallet +1", -- crit +10
         body = "Malignance Tabard",
@@ -402,10 +388,7 @@ function get_sets()
         left_ring = "Begrudging Ring", -- crit +5
         right_ring = "Lehko's Ring", -- crit +10
         back = RDMCape.Crit, -- crit +10
-    }
-
-    sets.me["Evisceration"] = sets.me["Chant du Cygne"]
-
+    }    
     sets.me["Sanguine Blade"] = {
         ammo="Sroda Tathlum",
         head="Pixie Hairpin +1",
@@ -437,6 +420,7 @@ function get_sets()
         right_ring="Epaminondas's Ring",
         back		=	RDMCape.MACC,
     }
+    sets.me["Burning Blade"] = sets.me["Red Lotus Blade"]
     sets.me["Seraph Blade"] = {
         ammo="Sroda Tathlum",
         head=EMPY.Head,
@@ -452,11 +436,28 @@ function get_sets()
         right_ring="Weather. Ring",
         back=RDMCape.MACC,
     }
+    sets.me["Shining Blade"] = sets.me["Seraph Blade"]
+    sets.me["Flat Blade"] = set_combine(sets.me["Savage Blade"], {
+        left_ear="Ishvara Earring"
+    })
+    sets.me["Death Blossom"] = set_combine(sets.me["Savage Blade"], {
+        hands="Nyame Gauntlets",
+        left_ear="Ishvara Earring"
+    })
     sets.me["Knights of Round"] = set_combine(sets.me["Savage Blade"], {
         left_ear="Ishvara Earring"
     })
+    
+    -- Dagger
+    sets.me["Evisceration"] = sets.me["Chant du Cygne"]
+    sets.me["Ruthless Stroke"] = set_combine(sets.me["Savage Blade"], {
+        left_ring = "Ilabrat Ring"
+    })
 
-    -- Feel free to add new weapon skills, make sure you spell it the same as in game. These are the only two I ever use though 
+    -- Club
+    sets.me["Black Halo"] = set_combine(sets.me["Savage Blade"], {
+        
+    })
 	
 	
     ---------------
