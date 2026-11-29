@@ -171,9 +171,9 @@ function get_sets()
         neck = "Elite Royal Collar", --5
         waist = "Null Belt", --(meva)
         left_ring = "Murky Ring", --10
-        right_ring = "Defending Ring", --10
-        left_ear = "Alabaster Earring",
-        right_ear = "Thureous Earring",
+        right_ring = "Gelatinous Ring +1", --pdt-7
+        left_ear = "Alabaster Earring", --5
+        right_ear = "Odnowa Earring +1", --3
         back = "Null Shawl"
         --TODO adjust as needed when DT gets added to a dnc cape
     })
