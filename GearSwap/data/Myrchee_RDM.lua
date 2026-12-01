@@ -7,6 +7,7 @@ texts = require('texts')
 include('Modes.lua')
 
 settings = require('settings.lua')
+equipment = require('equipment.lua')
 
 -- Define your modes: 
 -- You can add or remove modes in the table below, they will get picked up in the cycle automatically. 
@@ -155,11 +156,12 @@ function get_sets()
     -- Sucellos's And such, add your own.
     RDMCape = {}
     RDMCape.TP		=	{ name="Sucellos's Cape", augments={'DEX+20','Mag. Acc+20 /Mag. Dmg.+20','DEX+10','"Dual Wield"+10','Phys. dmg. taken-10%'}}
-    RDMCape.MACC	=	{ name="Sucellos's Cape", augments={'MND+20','Mag. Acc+20 /Mag. Dmg.+20','MND+10','Weapon skill damage +10%',}}
+    RDMCape.MACC	=	{ name="Sucellos's Cape", augments={'MND+20','Mag. Acc+20 /Mag. Dmg.+20','MND+10','Weapon skill damage +10%','Spell interruption rate down-10%',}}
     RDMCape.VIT     =   { name="Sucellos's Cape", augments={'VIT+20','Eva.+20 /Mag. Eva.+20','VIT+10','Enmity+10','Damage taken-5%',}}
     RDMCape.STR     =   { name="Sucellos's Cape", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%',}}
     RDMCape.DEX     =   { name="Sucellos's Cape", augments={'DEX+20','Mag. Acc+20 /Mag. Dmg.+20','DEX+10','"Dual Wield"+10',}}
     RDMCape.INT     =   { name="Sucellos's Cape", augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','INT+10','"Mag.Atk.Bns."+10',}}
+    RDMCape.MND     =   RDMCape.MACC
     RDMCape.Crit    =   { name="Sucellos's Cape", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','Crit.hit rate+10',}}
 
     -- etc
@@ -480,13 +482,13 @@ function get_sets()
     -- Generic Casting Set that all others take off of. Here you should add all your fast cast RDM need 50 pre JP 42 at master
     sets.precast.casting = {
         -- main		=	"Crocea Mors",		--20
-	    head		=	AF.Head,            --16
-        hands = "Telchine Gloves", --3
+	    head		=	AF.Head,                --16
+        hands       =   "Telchine Gloves",      --3
         left_ring	=	"Kishar Ring",          --4
         right_ring	=	"Weather. Ring",        --5
-        left_ear = "Malignance Earring", --4
-        right_ear = EMPY.Earring, --7 at +0
-        waist = "Embla Sash", --5
+        left_ear    =   "Malignance Earring",   --4
+        right_ear   =   EMPY.Earring,           --8 at +1
+        waist       =   "Embla Sash",           --5
     }
     
     sets.precast["Dispelga"] = set_combine(sets.precast.casting,{
@@ -511,9 +513,9 @@ function get_sets()
     -- Curing Precast, Cure Spell Casting time -
     sets.precast.cure = set_combine(sets.precast.casting,{
 	    -- back		=	"Pahtli Cape",
-        feet		=	"Telchine Pigaches",
-	    left_ring	=	"Lebeche Ring",	
-        left_ear   =   "Mendi. Earring"	
+        legs        =   "Kayaus Tights +1",             --cure time -7
+        feet        =   "Kaykaus Boots +1",             --cure time -7
+        left_ear    =   "Mendi. Earring",               --cure time -5
     })
       
     ---------------------
@@ -855,14 +857,14 @@ function get_sets()
         body		=	"Chironic Doublet", --13
         hands		=	"Chironic Gloves",  --9
         legs		=	AF.Legs,            --12        skill+18
-        feet		=	RELIC.Feet,         --meva
+        feet		=	"Kaykaus Boots +1", --11
         neck		=	"Henic Torque",     --          skill+10
         waist		=	"Othila Sash",      --      en-2            SIRD-10
         left_ear	=	"Mendi. Earring",   --5
         right_ear	=	"Magnetic Earring", --                      SIRD-8
         left_ring	=	"Stikini Ring",     --          skill+5
         right_ring	=	"Lebeche Ring",     --3     en-5
-        back		=	"Ghostfyre Cape",   --6
+        back		=	RDMCape.MND,        --                      SIRD-10
     })
     sets.midcast.cure.enmitydw = set_combine(sets.midcast.cure.normal, {
         -- This set exists only for enmity generation
@@ -889,6 +891,23 @@ function get_sets()
         -- This set exists only for enmity generation
         main        =   "Daybreak",         --30
         sub         =   "Genmei Shield"
+    })
+    sets.midcast.cure.sird = set_combine(sets.midcast.cure.normal, {
+        main        =   "Daybreak",                     --sird0     c30     pdt0
+        sub         =   "Genmei Shield",                --sird0     c0      dt10
+        ammo        =   "Staunch Tathlum +1",           --sird11    c0      dt3
+        head        =   RELIC.Head,                     --
+        body        =   "Adamantite Armor",             --sird0     c0      dt20
+        hands       =   equipment.Chironic.Hands.Sird,  --sird31    c0      dt0
+        legs        =   "Kayaus Tights +1",             --sird12    c11     dt0
+        feet        =   "Kaykaus Boots +1",             --sird12    c11     dt0
+        neck        =   "Loricate Torque +1",           --sird5     c0      dt6
+        waist       =   "Flume Belt +1",                --                  pdt4
+        left_ear    =   "Mendi. Earring",               --sird0     c5      dt0
+        right_ear   =   "Magnetic Earring",             --sird8     c0      dt0
+        left_ring   =   "Murky Ring",                   --sird3     c0      dt10
+        right_ring  =   "Gelatinous Ring +1",           --sird0     c0      dt7
+        back        =   RDMCape.MND,                    --sird10    c0      dt0
     })
     sets.midcast.cure.weather = set_combine(sets.midcast.cure.normal,{
 

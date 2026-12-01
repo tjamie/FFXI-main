@@ -133,7 +133,7 @@ hud_bottom = false
 useLightMode = M(false)
 matchsc = M(false)
 immunobreakMode = M(false)
-cureEnmityMode = M(false)
+cureEnmityMode = M('normal', 'enmity', 'sird')
 
 const_on = "\\cs(32, 255, 32)ON\\cr"
 const_off = "\\cs(255, 32, 32)OFF\\cr"
@@ -161,7 +161,7 @@ hub_options_std = [[ \cs(255, 115, 0)Options: \cr
 \cs(255, 255, 64)${key_bind_lock_weapon} \cs(200, 200, 200)Lock Weapon:\cr ${toggle_lock_weapon}
 \cs(255, 255, 64)${key_bind_movespeed_lock}\cs(200, 200, 200)Carm Cuisses:\cr ${toggle_movespeed_lock}
 \cs(255, 255, 64)${key_bind_immunobreakmode}\cs(200, 200, 200)Immunobreak:\cr ${toggle_immunobreakmode}
-\cs(255, 255, 64)${key_bind_cureenmitymode}\cs(200, 200, 200)Cure Enmity:\cr ${toggle_cureenmitymode}
+\cs(255, 255, 64)${key_bind_cureenmitymode}\cs(200, 200, 200)Cure:\cr \cs(0,200,0)${toggle_cureenmitymode}
 ]]
 
 hub_job_std = [[ \cs(255, 115, 0)${player_job}: \cr             
@@ -254,11 +254,11 @@ function validateTextInformation()
     else
         main_text_hub.toggle_immunobreakmode = const_off
     end
-    if cureEnmityMode.value then
-        main_text_hub.toggle_cureenmitymode = const_on
-    else
-        main_text_hub.toggle_cureenmitymode = const_off
-    end
+    -- if cureEnmityMode.value then
+    --     main_text_hub.toggle_cureenmitymode = const_on
+    -- else
+    --     main_text_hub.toggle_cureenmitymode = const_off
+    -- end
 
     if runspeed.value then
         main_text_hub.toggle_movespeed_lock =  const_on
@@ -545,13 +545,16 @@ function precast(spell)
              
         -- Cure Precast
         elseif spell.name:match('Cure') or spell.name:match('Cura') then
-            if cureEnmityMode.value and spell.target.type == 'SELF' then
+            if cureEnmityMode.value == 'enmity' and spell.target.type == 'SELF' then
                 -- reduce mx hp before casting
                 local curedelay = 0.1
                 cast_delay(curedelay)
                 equip(sets.me.lowhp)
                 send_command('wait '.. curedelay ..'; gs equip sets.precast.cure')
                 -- coroutine.schedule(function() equip(sets.precast.cure) end, 0.5)
+            elseif cureEnmityMode.value == 'sird' then
+                equip({sub=empty})
+                equip(sets.precast.cure)
             else
                 equip(sets.precast.cure)
             end
@@ -593,12 +596,17 @@ function midcast(spell)
     -- No need to annotate all this, it's fairly logical. Just equips the relevant sets for the relevant magic
     -- Curing
     if spell.name:match('Cure') or spell.name:match('Cura') then
-        if cureEnmityMode.value and spell.target.type == 'SELF' then
+        if cureEnmityMode.value == 'enmity' and spell.target.type == 'SELF' then
             -- reduce max hp in precast component
             if subWeapon.current:match('Shield') or subWeapon.current:match('Bulwark') or subWeapon.current:match('Buckler') then
                 equip(sets.midcast.cure.enmitysw)
             else
                 equip(sets.midcast.cure.enmitydw)
+            end
+        elseif cureEnmityMode.value == 'sird' then
+            equip(sets.midcast.cure.sird)
+            if spell.target.type == 'SELF' then
+                equip({waist='Gishdubar Sash'})
             end
         elseif spell.element == world.weather_element or spell.element == world.day_element then
             equip(sets.midcast.cure.weather)
@@ -839,7 +847,14 @@ function self_command(command)
                     windower.add_to_chat(8,"----- Immunobreak Mode is now: "..tostring(immunobreakMode.current)) 
                 end
             elseif commandArgs[2] == 'cureenmitymode' then
-                cureEnmityMode:toggle()
+                cureEnmityMode:cycle()
+                -- if cureEnmityMode.current = 'normal' then
+                --     cureEnmityMode:set('enmity')
+                -- elseif cureEnmityMode.current = 'enmity' then
+                --     cureEnmityMode:set('sird')
+                -- else
+                --     cureEnmityMode:set('normal')
+                -- end
                 if use_UI == true then                    
                     validateTextInformation()
                 else
