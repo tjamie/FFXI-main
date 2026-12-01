@@ -65,6 +65,7 @@ hud_font = settings.hud_font
 	windower.send_command('bind !f10 gs c toggle nukemode')		-- Alt-F10 to change Nuking Mode
 	windower.send_command('bind F10 gs c toggle matchsc')		-- CTRL-F10 to change Match SC Mode 
     windower.send_command('bind !PAGEUP gs c toggle immunobreakmode')   -- alt PgUp toggle immunobreak
+    windower.send_command('bind !PAGEDOWN gs c toggle cureenmitymode')   -- alt PgDn toggle cure enmity
 	windower.send_command('bind !end gs c hud lite')            -- Alt-End to toggle light hud version       
 	windower.send_command('bind ^end gs c hud keybinds')        -- CTRL-End to toggle Keybinds  
 
@@ -83,6 +84,7 @@ keybinds_on['key_bind_enspell_cycle'] = '(CTRL-HOME + PgUP)'
 keybinds_on['key_bind_lock_weapon'] = '(ALT-F9)'
 keybinds_on['key_bind_matchsc'] = '(F10)'
 keybinds_on['key_bind_immunobreakmode'] = '(ALT-PgUp)'
+keybinds_on['key_bind_cureenmitymode'] = '(ALT-PgDn)'
 
 -- Remember to unbind your keybinds on job change.
 function user_unload()
@@ -98,6 +100,8 @@ function user_unload()
     send_command('unbind !`')
     send_command('unbind ^home')
     send_command('unbind ^PAGEUP')
+    send_command('unbind !PAGEUP')
+    send_command('unbind !PAGEDOWN')
     send_command('unbind !f10')
     send_command('unbind ^f12')
     send_command('unbind ^f11')
@@ -846,24 +850,66 @@ function get_sets()
     -- Cure Potency
     sets.midcast.cure.normal = set_combine(sets.midcast.casting,{
         -- main		=	"Daybreak",
-        -- ammo		=	"Homiliary",
-        head		=	"Vanya Hood", --17
+        ammo		=	"Staunch Tathlum +1",       --              SIRD-11
+        head		=	"Vanya Hood",       --17    en-6
         body		=	"Chironic Doublet", --13
         hands		=	"Chironic Gloves",  --9
-        legs		=	AF.Legs, --12
-        feet		=	RELIC.Feet, --meva
-        neck		=	"Henic Torque",
-        waist		=	"Othila Sash",
-        left_ear	=	"Mendi. Earring",
-        right_ear	=	"Magnetic Earring",
-        left_ring	=	"Stikini Ring",
-        right_ring	=	"Lebeche Ring",
-        back		=	"Ghostfyre Cape", --6 i guess but over cap
-        -- sub		=	"Enki Strap",
+        legs		=	AF.Legs,            --12        skill+18
+        feet		=	RELIC.Feet,         --meva
+        neck		=	"Henic Torque",     --          skill+10
+        waist		=	"Othila Sash",      --      en-2            SIRD-10
+        left_ear	=	"Mendi. Earring",   --5
+        right_ear	=	"Magnetic Earring", --                      SIRD-8
+        left_ring	=	"Stikini Ring",     --          skill+5
+        right_ring	=	"Lebeche Ring",     --3     en-5
+        back		=	"Ghostfyre Cape",   --6
+    })
+    sets.midcast.cure.enmitydw = set_combine(sets.midcast.cure.normal, {
+        -- This set exists only for enmity generation
+        main        =   "Mafic Cudgel",     --      en+6  
+        sub         =   "Daybreak",         --30
+        ammo        =   "Staunch Tathlum +1",
+        head        =   "Nyame Helm",       --              hp+91
+        body        =   "Adamantite Armor", --              hp+182
+        hands       =   "Nyame Gauntlets",  --              hp+91
+        legs        =   AF.Legs,            --12            hp+84
+        feet        =   AF.Feet,            --              hp+92
+        neck        =   "Unmoving Collar +1",   --  en+10   hp+0
+        waist       =   "Gishdubar Sash",
+        left_ear    =   "Alabaster Earring",--              hp+100
+        right_ear   =   "Tuisto Earring",   --              hp+150
+        left_ring	=	"Stikini Ring",     --          skill+5
+        right_ring  =   "Petrov Ring",      --      en+4
+        back        =   RDMCape.VIT,        --      en+10
+        -- back        =   "Solemnity Cape",   --7
+
+    })
+    sets.midcast.cure.enmitysw = set_combine(sets.midcast.cure.enmitydw, {
+        -- This set exists only for enmity generation
+        main        =   "Daybreak",         --30
     })
     sets.midcast.cure.weather = set_combine(sets.midcast.cure.normal,{
 
-    })    
+    })
+    sets.me.lowhp = {
+        -- kill max hp for cure enmity generation
+        -- enmitydw hp is ~~2670
+        main        =   "Mafic Cudgel",         --          hp+0
+        sub         =   "Genmei Shield",        --pdt-10    hp+0
+        ammo        =   "Staunch Tathlum +1",   --          hp+0
+        -- head        =   EMPY.Head,              --dt-10     hp+66
+        head        =   "Pixie Hairpin +1",     --          hp-35
+        body        =   "Malignance Tabard",    --dt-9      hp+68
+        hands       =   EMPY.Hands,             --dt-11     hp+55
+        legs        =   "Malignance Tights",    --dt-7      hp+45
+        feet        =   "Malignance Boots",     --dt-4
+        neck        =   "Loricate Torque +1",   --dt-6
+        left_ear    =   "Mimir Earring",        --          hp+0
+        right_ear   =   "Lodurr Earring",       --          hp+0
+        left_ring   =   "Mephitas's Ring",      --          hp-100
+        right_ring  =   "Metamor. Ring +1",     --          hp-60
+        back        =   RDMCape.VIT,            --dt-5
+    }
 
     ------------
     -- Regen

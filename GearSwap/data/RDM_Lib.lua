@@ -133,6 +133,7 @@ hud_bottom = false
 useLightMode = M(false)
 matchsc = M(false)
 immunobreakMode = M(false)
+cureEnmityMode = M(false)
 
 const_on = "\\cs(32, 255, 32)ON\\cr"
 const_off = "\\cs(255, 32, 32)OFF\\cr"
@@ -158,8 +159,9 @@ hub_mode_std = [[\cs(255, 115, 0)Modes: \cr
 hub_options_std = [[ \cs(255, 115, 0)Options: \cr         
 \cs(255, 255, 64)${key_bind_matchsc}\cs(200, 200, 200)Match SC Element:\cr ${player_match_sc}
 \cs(255, 255, 64)${key_bind_lock_weapon} \cs(200, 200, 200)Lock Weapon:\cr ${toggle_lock_weapon}
-\cs(255, 255, 64)${key_bind_movespeed_lock}\cs(200, 200, 200)Carm Cuisse:\cr ${toggle_movespeed_lock}
+\cs(255, 255, 64)${key_bind_movespeed_lock}\cs(200, 200, 200)Carm Cuisses:\cr ${toggle_movespeed_lock}
 \cs(255, 255, 64)${key_bind_immunobreakmode}\cs(200, 200, 200)Immunobreak:\cr ${toggle_immunobreakmode}
+\cs(255, 255, 64)${key_bind_cureenmitymode}\cs(200, 200, 200)Cure Enmity:\cr ${toggle_cureenmitymode}
 ]]
 
 hub_job_std = [[ \cs(255, 115, 0)${player_job}: \cr             
@@ -210,6 +212,7 @@ keybinds_off['key_bind_movespeed_lock'] = '        '
 keybinds_off['key_bind_matchsc'] = '        '
 keybinds_off['key_bind_enspell_cycle'] = '       '
 keybinds_off['key_bind_immunobreakmode'] = '        '
+keybinds_off['key_bind_cureenmitymode'] = '        '
 
 function validateTextInformation()
 
@@ -222,6 +225,7 @@ function validateTextInformation()
     main_text_hub.toggle_element_cycle = elements.current
     main_text_hub.toggle_enspell_cycle = enspellElements.current
     main_text_hub.toggle_immunobreakmode = immunobreakMode.current
+    main_text_hub.toggle_cureenmitymode = cureEnmityMode.current
     main_text_hub.player_job = player.job
 
     if last_skillchain ~= nil then
@@ -249,6 +253,11 @@ function validateTextInformation()
         main_text_hub.toggle_immunobreakmode = const_on
     else
         main_text_hub.toggle_immunobreakmode = const_off
+    end
+    if cureEnmityMode.value then
+        main_text_hub.toggle_cureenmitymode = const_on
+    else
+        main_text_hub.toggle_cureenmitymode = const_off
     end
 
     if runspeed.value then
@@ -536,13 +545,21 @@ function precast(spell)
              
         -- Cure Precast
         elseif spell.name:match('Cure') or spell.name:match('Cura') then
-         
-            equip(sets.precast.cure)         
+            if cureEnmityMode.value and spell.target.type == 'SELF' then
+                -- reduce mx hp before casting
+                local curedelay = 0.1
+                cast_delay(curedelay)
+                equip(sets.me.lowhp)
+                send_command('wait '.. curedelay ..'; gs equip sets.precast.cure')
+                -- coroutine.schedule(function() equip(sets.precast.cure) end, 0.5)
+            else
+                equip(sets.precast.cure)
+            end
         -- Enhancing Magic
         elseif spell.skill == 'Enhancing Magic' then
          
             equip(sets.precast.enhancing)            
-            if spell.name == 'Sneak' then
+            if spell.name == 'Sneak' and spell.target.type == 'SELF' then
                 windower.ffxi.cancel_buff(71)--[[Cancels Sneak]]
             end
         elseif spellMap == 'Utsusemi' then
@@ -576,7 +593,10 @@ function midcast(spell)
     -- No need to annotate all this, it's fairly logical. Just equips the relevant sets for the relevant magic
     -- Curing
     if spell.name:match('Cure') or spell.name:match('Cura') then
-        if spell.element == world.weather_element or spell.element == world.day_element then
+        if cureEnmityMode.value and spell.target.type == 'SELF' then
+            -- reduce max hp in precast component
+            equip(sets.midcast.cure.enmitydw)
+        elseif spell.element == world.weather_element or spell.element == world.day_element then
             equip(sets.midcast.cure.weather)
         else
             equip(sets.midcast.cure.normal)
@@ -813,6 +833,13 @@ function self_command(command)
                     validateTextInformation()
                 else
                     windower.add_to_chat(8,"----- Immunobreak Mode is now: "..tostring(immunobreakMode.current)) 
+                end
+            elseif commandArgs[2] == 'cureenmitymode' then
+                cureEnmityMode:toggle()
+                if use_UI == true then                    
+                    validateTextInformation()
+                else
+                    windower.add_to_chat(8,"----- Cure Enmity Mode is now: "..tostring(cureEnmityMode.current)) 
                 end
             end
         end
