@@ -595,7 +595,11 @@ function midcast(spell)
     if spell.name:match('Cure') or spell.name:match('Cura') then
         if cureEnmityMode.value and spell.target.type == 'SELF' then
             -- reduce max hp in precast component
-            equip(sets.midcast.cure.enmitydw)
+            if subWeapon.current:match('Shield') or subWeapon.current:match('Bulwark') or subWeapon.current:match('Buckler') then
+                equip(sets.midcast.cure.enmitysw)
+            else
+                equip(sets.midcast.cure.enmitydw)
+            end
         elseif spell.element == world.weather_element or spell.element == world.day_element then
             equip(sets.midcast.cure.weather)
         else

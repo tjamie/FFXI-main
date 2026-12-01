@@ -513,7 +513,7 @@ function get_sets()
 	    -- back		=	"Pahtli Cape",
         feet		=	"Telchine Pigaches",
 	    left_ring	=	"Lebeche Ring",	
-        right_ear   =   "Mendi. Earring"	
+        left_ear   =   "Mendi. Earring"	
     })
       
     ---------------------
@@ -874,12 +874,13 @@ function get_sets()
         hands       =   "Nyame Gauntlets",  --              hp+91
         legs        =   AF.Legs,            --12            hp+84
         feet        =   AF.Feet,            --              hp+92
-        neck        =   "Unmoving Collar +1",   --  en+10   hp+0
+        neck        =   "Unmoving Collar +1",   --  en+10   hp+200
         waist       =   "Gishdubar Sash",
-        left_ear    =   "Alabaster Earring",--              hp+100
+        -- left_ear    =   "Alabaster Earring",--              hp+100
+        left_ear	=	"Mendi. Earring",   --5
         right_ear   =   "Tuisto Earring",   --              hp+150
-        left_ring	=	"Stikini Ring",     --          skill+5
-        right_ring  =   "Petrov Ring",      --      en+4
+        left_ring   =   "Petrov Ring",      --      en+4
+        right_ring	=	"Gelatinous Ring +1",   --          hp+100
         back        =   RDMCape.VIT,        --      en+10
         -- back        =   "Solemnity Cape",   --7
 
@@ -887,6 +888,7 @@ function get_sets()
     sets.midcast.cure.enmitysw = set_combine(sets.midcast.cure.enmitydw, {
         -- This set exists only for enmity generation
         main        =   "Daybreak",         --30
+        sub         =   "Genmei Shield"
     })
     sets.midcast.cure.weather = set_combine(sets.midcast.cure.normal,{
 
