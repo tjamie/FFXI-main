@@ -129,6 +129,7 @@ useLightMode = M(false)
 hud_bottom = false
 useLightMode = M(false)
 matchsc = M(false)
+cureMode = M('normal', 'sird')
 
 const_on = "\\cs(32, 255, 32)ON\\cr"
 const_off = "\\cs(255, 32, 32)OFF\\cr"
@@ -150,6 +151,7 @@ hub_mode_std = [[\cs(255, 115, 0)Modes: \cr
 \cs(255, 255, 64)${key_bind_subweapon} \cs(200, 200, 200)Sub Weapon:\cr \cs(125,125,255)${player_current_subweapon|Ammurapi Shield}
 \cs(255, 255, 64)${key_bind_casting} \cs(200, 200, 200)Nuking:\cr \cs(125,125,255)${player_current_casting|Normal}
 \cs(255, 64, 64)${key_bind_regen} \cs(200, 200, 200)Regen:\cr \cs(125,125,255)${player_current_regen|Hybrid}
+\cs(255, 255, 64)${key_bind_curemode}\cs(200, 200, 200)Cure:\cr \cs(0,200,0)${toggle_curemode}
 ]]
 
 -- first line was: \cs(255, 64, 64)${key_bind_mburst} \cs(200, 200, 200)Magic Burst:\cr ${player_current_mb}
@@ -205,6 +207,7 @@ keybinds_off['key_bind_sc_level'] = '       '
 keybinds_off['key_bind_lock_weapon'] = '       '
 keybinds_off['key_bind_movespeed_lock'] = '        '
 keybinds_off['key_bind_matchsc'] = '        '
+keybinds_off['key_bind_curemode'] = '        '
 
 function validateTextInformation()
 
@@ -222,6 +225,7 @@ function validateTextInformation()
     main_text_hub.toggle_element_cycle = elements.current
     main_text_hub.player_current_regen = regenModes.current
     main_text_hub.toggle_sc_level = wantedSc
+    main_text_hub.toggle_curemode = cureMode.current
     main_text_hub.player_job = player.job
 
     if last_skillchain ~= nil then
@@ -612,7 +616,9 @@ function midcast(spell)
     -- No need to annotate all this, it's fairly logical. Just equips the relevant sets for the relevant magic
     -- Curing
     if spell.name:match('Cure') or spell.name:match('Cura') then
-        if spell.element == world.weather_element or spell.element == world.day_element then
+        if cureMode.value == 'sird' then
+            equip(sets.midcast.cure.sird)
+        elseif spell.element == world.weather_element or spell.element == world.day_element then
             equip(sets.midcast.cure.weather)
         else
             equip(sets.midcast.cure.normal)
@@ -860,6 +866,14 @@ function self_command(command)
                     validateTextInformation()
                 else
                     windower.add_to_chat(8,"----- Matching SC Mode is now: "..tostring(matchsc.current)) 
+                end
+
+            elseif commandArgs[2] == 'curemode' then
+                cureMode:cycle()
+                if use_UI == true then                    
+                    validateTextInformation()
+                else
+                    windower.add_to_chat(8,"----- Cure Enmity Mode is now: "..tostring(cureMode.current)) 
                 end
             end
         end

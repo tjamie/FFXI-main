@@ -7,6 +7,7 @@ texts = require('texts')
 include('Modes.lua')
 
 settings = require('settings.lua')
+equipment = require('equipment.lua')
 
 -- Define your modes: 
 -- You can add or remove modes in the table below, they will get picked up in the cycle automatically. 
@@ -62,7 +63,8 @@ windower.send_command('bind ^home gs c toggle regenmode')	-- ctrl Home Cycle reg
 windower.send_command('bind ^PAGEUP gs c toggle runspeed')  -- ctrl PgUP Toggle run speed
 windower.send_command('bind ^f10 gs c toggle mb')           -- F10 toggles Magic Burst Mode on / off.
 windower.send_command('bind !f10 gs c toggle nukemode')		-- Alt-F10 to change Nuking Mode
-windower.send_command('bind F10 gs c toggle matchsc')		-- CTRL-F10 to change Match SC Mode      	
+windower.send_command('bind F10 gs c toggle matchsc')		-- CTRL-F10 to change Match SC Mode     
+windower.send_command('bind !PAGEDOWN gs c toggle curemode')   -- alt PgDn toggle cure mode
 windower.send_command('bind !end gs c hud lite')            -- Alt-End to toggle light hud version       
 windower.send_command('bind ^end gs c hud keybinds')        -- CTRL-End to toggle Keybinds  
 
@@ -82,6 +84,7 @@ keybinds_on['key_bind_regen'] = '(CTRL-HOME)'
 keybinds_on['key_bind_lock_weapon'] = '(ALT-F9)'
 keybinds_on['key_bind_movespeed_lock'] = '(CTRL-PgUp)'
 keybinds_on['key_bind_matchsc'] = '(F10)'
+keybinds_on['key_bind_curemode'] = '(ALT-PgDn)'
 
 -- Remember to unbind your keybinds on job change.
 function user_unload()
@@ -98,6 +101,7 @@ function user_unload()
     send_command('unbind ^home')
     send_command('unbind ^PAGEUP')
     send_command('unbind !PAGEUP')
+    send_command('unbind !PAGEDOWN')
     send_command('unbind !f10')
     send_command('unbind ^f12')
     send_command('unbind ^f11')
@@ -415,6 +419,8 @@ function get_sets()
     -- Generic fast cast
     sets.precast.casting = {
         main = "Musa",                      --10 (at R25)
+        sub = "Clerisy Strap",              --2
+        ammo = "Incantor Stone",            --2
 	    head = AF.Head,                     --8
         body = "Agwu's Robe",               --8
         hands = AF.Hands,                   --9
@@ -425,7 +431,7 @@ function get_sets()
         left_ear = "Malignance Earring",    --4
         waist = "Embla Sash",               --5
         back = SCHCape.FC                   --10
-        -- Total: 77
+        -- Total: 81
     }
 
     sets.precast.grimoire = set_combine(sets.precast.casting,{
@@ -454,9 +460,9 @@ function get_sets()
       
     -- Curing Precast, Cure Spell Casting time -
     sets.precast.cure = set_combine(sets.precast.casting,{
-	    -- back		=	"Pahtli Cape",
-	    left_ring	=	"Lebeche Ring",	
-        right_ear   =   "Mendi. Earring"	
+	    legs        =   "Kayaus Tights +1",             --cure time -7
+        feet        =   "Kaykaus Boots +1",             --cure time -7
+        left_ear    =   "Mendi. Earring",               --cure time -5	
     })
       
     ---------------------
@@ -502,7 +508,7 @@ function get_sets()
     }
 
     -- Make sure you have a non weather obi in this set. Helix get bonus naturally no need Obi.	
-    sets.midcast.Helix = { --anemo2 5186
+    sets.midcast.Helix = {
         main		=	"Bunzi's Rod",
         sub		    =	"Culminus",
         ammo        =   "Ghastly Tathlum +1",
@@ -764,18 +770,36 @@ function get_sets()
     -- Cure Potency
     sets.midcast.cure.normal = set_combine(sets.midcast.casting,{
         -- main		=	"Daybreak",
-        -- ammo		=	"Homiliary",
-        head		=	"Vanya Hood", --17
-        body		=	"Chironic Doublet", --13
-        hands		=	"Chironic Gloves",  --9
-        legs		=	AF.Legs, --15
-        feet		=	"Nyame Sollerets",
-        neck		=	"Henic Torque",
-        waist		=	"Othila Sash",
-        left_ear	=	"Magnetic Earring",
-        right_ear	=	"Mendi. Earring", --5
+        ammo        =   "Staunch Tathlum +1",           --sird11    c0      dt3
+        head		=	"Vanya Hood",                   --sird0     c17     dt0
+        body		=	RELIC.Body,                     --sird0     c0      dt0     skill19
+        hands		=	RELIC.Hands,    --cons mp
+        legs		=	AF.Legs,                        --sird0     c15     dt0     skill24
+        feet        =   "Kaykaus Boots +1",             --sird12    c11     dt0
+        neck		=	"Henic Torque",                 --sird0     c0      dt0     skill10
+        waist		=	"Othila Sash",                  --sird10    c0      dt0
+        left_ear    =   "Mendi. Earring",               --sird0     c5      dt0
+        right_ear	=	"Regal Earring", --mnd10
         left_ring	=	"Stikini Ring",
-        right_ring	=	"Lebeche Ring", --3
+        right_ring	=	"Lebeche Ring",                 --          c3
+        back		=	SCHCape.INT,
+        -- sub		=	"Enki Strap",
+    })
+    sets.midcast.cure.sird = set_combine(sets.midcast.casting,{
+        main        =   "Daybreak",                     --sird0     c30     pdt0
+        sub         =   "Genmei Shield",                --sird0     c0      dt10
+        ammo        =   "Staunch Tathlum +1",           --sird11    c0      dt3
+        head		=	RELIC.Head,
+        body        =   "Adamantite Armor",             --sird0     c0      dt20
+        hands		=	equipment.Chironic.Hands.Sird,  --sird31    c0      dt0
+        legs		=	"Kaykaus Tights +1",            --sird12    c11     dt0
+        feet        =   "Kaykaus Boots +1",             --sird12    c11     dt0
+        neck        =   "Loricate Torque +1",           --sird5     c0      dt6
+        waist		=	"Othila Sash",                  --sird10    c0      dt0
+        left_ear    =   "Mendi. Earring",               --sird0     c5      dt0
+        right_ear	=	"Magnetic Earring",             --sird8     c0      dt0
+        left_ring   =   "Murky Ring",                   --sird3     c0      dt10
+        right_ring  =   "Gelatinous Ring +1",           --sird0     c0      dt7
         back		=	SCHCape.INT,
         -- sub		=	"Enki Strap",
     })
